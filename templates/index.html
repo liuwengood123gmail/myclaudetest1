@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quicksort</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Quicksort</h1>
+
+    <label class="theme-toggle" aria-label="Toggle dark mode">
+      <span>Light</span>
+      <div class="toggle-switch">
+        <input type="checkbox" id="theme-toggle" />
+        <div class="toggle-track"></div>
+      </div>
+      <span>Dark</span>
+    </label>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Sort strings</h2>
+      <p class="hint">Enter a comma-separated list of strings and press Sort.</p>
+
+      <div class="input-row">
+        <input
+          type="text"
+          id="numbers-input"
+          placeholder="e.g. banana, apple, cherry, date"
+          autocomplete="off"
+        />
+        <button id="sort-btn">Sort</button>
+      </div>
+
+      <div id="result"></div>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
