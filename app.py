@@ -29,11 +29,13 @@ def history():
 @app.route("/history/search", methods=["GET"])
 def history_search():
     query = request.args.get("q")
+    if query is None:
+        return jsonify({"error": "Missing query parameter 'q'"}), 400
     results = search_history(query)
     return jsonify(results)
 
 
-@app.route("/history/clear", methods=["GET"])
+@app.route("/history/clear", methods=["DELETE"])
 def history_clear():
     clear_history()
     return jsonify({"status": "cleared"})
@@ -41,9 +43,10 @@ def history_clear():
 
 @app.route("/history/export", methods=["GET"])
 def history_export():
-    format = request.args.get("format", "json")
-    data = export_history(format)
-    return data
+    fmt = request.args.get("format", "json")
+    data = export_history(fmt)
+    content_type = "text/csv" if fmt == "csv" else "application/json"
+    return app.response_class(data, content_type=content_type)
 
 
 if __name__ == "__main__":
